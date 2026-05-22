@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: database-mcp
+  main:
+    banner-mode: "off"
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8000}

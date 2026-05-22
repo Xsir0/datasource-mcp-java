@@ -1,0 +1,41 @@
+# SQL Server MCP 多数据源配置文件
+# Java 版本独立使用，避免回指根目录配置
+
+datasources:
+  factory_a8:
+    type: "sqlserver"
+    host: "192.168.1.4"
+    port: 1433
+    username: "username"
+    password: "password"
+    driver: "ODBC Driver 17 for SQL Server"
+    dbName: "db_name"
+    desc: "SQL Server 环境"
+    encrypt: false
+    trust_cert: true
+    sslProtocol: "TLSv1"
+
+  dmp:
+    type: "mysql"
+    host: "192.168.1.4"
+    port: 3306
+    username: "username"
+    password: "password"
+    dbName: "db_name"
+    desc: "数据库环境"
+    charset: "utf8mb4"
+
+logging:
+  level: "INFO"
+  file: "logs/mcp.log"
+  max_size: "10MB"
+  backup_count: 5
+
+server:
+  port: 8000
+  host: "0.0.0.0"
+
+health_check:
+  enabled: true
+  interval_minutes: 10
+  timeout_seconds: 5
